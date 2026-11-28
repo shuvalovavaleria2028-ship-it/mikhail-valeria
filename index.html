@@ -117,13 +117,18 @@ body{background:var(--ivory);color:var(--text);font-family:'Montserrat',sans-ser
 .sday-heart svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* Адаптация под мобильные экраны (iPhone / Android) */
 /* Явный тёплый фон айвори для iPhone/Safari и растворение белого фона картинки */
-body, .wrap { background-color: #FAF7F2 !important; color: #5C4033; }
-.wrap img[src*="hands"] {
+/* Тёплый сливочный айвори для всей страницы и карточек */
+/* Тёплый сливочный айвори и полное растворение фона иллюстрации на всех устройствах */
+html, body, .wrap { background-color: #FAF7F2 !important; color: #5C4033 !important; }
+.dcard, .vcard, .rcard, .cal { background-color: #F2ECE1 !important; border-color: rgba(186, 168, 138, 0.35) !important; }
+
+.blk:first-of-type img {
   mix-blend-mode: multiply !important;
-  filter: brightness(1.22) contrast(135%) !important;
-  -webkit-mask-image: radial-gradient(ellipse 66% 68% at 50% 50%, #000 58%, transparent 96%) !important;
-  mask-image: radial-gradient(ellipse 66% 68% at 50% 50%, #000 58%, transparent 96%) !important;
+  filter: brightness(1.42) contrast(160%) !important;
+  -webkit-mask-image: radial-gradient(ellipse 58% 64% at 50% 48%, #000 48%, transparent 86%) !important;
+  mask-image: radial-gradient(ellipse 58% 64% at 50% 48%, #000 48%, transparent 86%) !important;
 }
+
 @media (max-width: 600px) {
   .silk-hero { height: 100svh !important; min-height: 580px !important; padding: 24px 16px 64px !important; justify-content: center !important; }
   .silk-names { font-size: 56px !important; line-height: 1.02 !important; }
@@ -138,8 +143,9 @@ body, .wrap { background-color: #FAF7F2 !important; color: #5C4033; }
   .seal { top: 90px !important; width: 54px !important; height: 54px !important; }
   .eemb { bottom: 14px !important; top: auto !important; font-size: 23px !important; }
 
-   .tsc { font-size: 52px !important; max-width: 96vw !important; overflow: hidden !important; text-overflow: clip !important; }
-  .tcp { font-size: 14px !important; letter-spacing: 3px !important; }
+  /* Шарм как на ПК: фразы целиком без обрезки и с отступами от краёв */
+  .tsc { font-size: 7.4vw !important; max-width: none !important; overflow: visible !important; }
+  .tcp { font-size: 13px !important; letter-spacing: 2.5px !important; }
 }
 #env::before { display: none !important; }
 </style>
