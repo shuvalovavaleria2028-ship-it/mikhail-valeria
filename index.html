@@ -116,18 +116,30 @@ body{background:var(--ivory);color:var(--text);font-family:'Montserrat',sans-ser
 .sday-heart{position:relative;width:62px;height:56px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:600;color:#63735A}
 .sday-heart svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* Адаптация под мобильные экраны (iPhone / Android) */
+/* Явный тёплый фон айвори для iPhone/Safari и растворение белого фона картинки */
+body, .wrap { background-color: #FAF7F2 !important; color: #5C4033; }
+.wrap img[src*="hands"] {
+  mix-blend-mode: multiply !important;
+  filter: brightness(1.22) contrast(135%) !important;
+  -webkit-mask-image: radial-gradient(ellipse 66% 68% at 50% 50%, #000 58%, transparent 96%) !important;
+  mask-image: radial-gradient(ellipse 66% 68% at 50% 50%, #000 58%, transparent 96%) !important;
+}
 @media (max-width: 600px) {
-  .silk-hero { height: 100dvh !important; min-height: 100dvh !important; padding: 28px 16px 24px !important; }
-  .silk-names { font-size: 62px !important; line-height: 1.04 !important; }
-  .silk-amp { font-size: 28px !important; margin: 2px 0 !important; }
-  .silk-date { margin-top: 14px !important; }
-  .silk-day { font-size: 24px !important; }
+  .silk-hero { height: 100svh !important; min-height: 580px !important; padding: 24px 16px 64px !important; justify-content: center !important; }
+  .silk-names { font-size: 56px !important; line-height: 1.02 !important; }
+  .silk-amp { font-size: 26px !important; margin: 2px 0 !important; }
+  .silk-date { margin-top: 16px !important; margin-bottom: 24px !important; }
+  .silk-day { font-size: 23px !important; }
+  .silk-scroll { bottom: 16px !important; }
+
   .ebox { width: 82vw !important; height: 206px !important; }
+  .lcard { height: 176px !important; bottom: 12px !important; padding: 14px !important; }
   .eflap { height: 122px !important; }
   .seal { top: 90px !important; width: 54px !important; height: 54px !important; }
   .eemb { bottom: 14px !important; top: auto !important; font-size: 23px !important; }
-  .tsc { font-size: 40px !important; }
-  .tcp { font-size: 15px !important; letter-spacing: 3.5px !important; }
+
+   .tsc { font-size: 52px !important; max-width: 96vw !important; overflow: hidden !important; text-overflow: clip !important; }
+  .tcp { font-size: 14px !important; letter-spacing: 3px !important; }
 }
 #env::before { display: none !important; }
 </style>
