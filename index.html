@@ -119,15 +119,13 @@ body{background:var(--ivory);color:var(--text);font-family:'Montserrat',sans-ser
 /* Явный тёплый фон айвори для iPhone/Safari и растворение белого фона картинки */
 /* Тёплый сливочный айвори для всей страницы и карточек */
 /* Тёплый сливочный айвори и полное растворение фона иллюстрации на всех устройствах */
-html, body, .wrap { background-color: #FAF7F2 !important; color: #5C4033 !important; }
-.dcard, .vcard, .rcard, .cal { background-color: #F2ECE1 !important; border-color: rgba(186, 168, 138, 0.35) !important; }
+/* Единый бесшовный фон айвори по всей ширине экрана без белых полос по бокам */
+html, body, #main { background: #FAF7F2 !important; color: #5C4033 !important; }
+.wrap { background: transparent !important; }
 
-.blk:first-of-type img {
-  mix-blend-mode: multiply !important;
-  filter: brightness(1.42) contrast(160%) !important;
-  -webkit-mask-image: radial-gradient(ellipse 58% 64% at 50% 48%, #000 48%, transparent 86%) !important;
-  mask-image: radial-gradient(ellipse 58% 64% at 50% 48%, #000 48%, transparent 86%) !important;
-}
+/* Идеальная центровка двойных заголовков без сдвига */
+.tsc { left: 0 !important; right: 0 !important; width: 100% !important; text-align: center !important; transform: translateY(-50%) !important; }
+.tcp { text-align: center !important; padding-left: 5px !important; }
 
 @media (max-width: 600px) {
   .silk-hero { height: 100svh !important; min-height: 580px !important; padding: 24px 16px 64px !important; justify-content: center !important; }
@@ -144,8 +142,8 @@ html, body, .wrap { background-color: #FAF7F2 !important; color: #5C4033 !import
   .eemb { bottom: 14px !important; top: auto !important; font-size: 23px !important; }
 
   /* Шарм как на ПК: фразы целиком без обрезки и с отступами от краёв */
-  .tsc { font-size: 7.4vw !important; max-width: none !important; overflow: visible !important; }
-  .tcp { font-size: 13px !important; letter-spacing: 2.5px !important; }
+    .tsc { font-size: 48px !important; color: rgba(99, 115, 90, 0.22) !important; max-width: none !important; overflow: visible !important; }
+  .tcp { font-size: 14px !important; letter-spacing: 3px !important; }
 }
 #env::before { display: none !important; }
 </style>
@@ -169,7 +167,7 @@ document.body.appendChild(hero);
   days.forEach(x=>{dh+=`<span style="font-size:10px;text-transform:uppercase;color:var(--olive)">${x}</span>`;});
   for(let d=1;d<=28;d++) dh+=d===27?'<span class="cday hday"><svg viewBox="0 0 40 40" fill="rgba(92,64,51,.1)" stroke="#5C4033" stroke-width="1.6"><path d="M20 34.5C20 34.5 5 24.5 5 14.2 5 9.5 8.8 6 13.2 6c2.9 0 5.5 1.6 6.8 4 1.3-2.4 3.9-4 6.8-4 4.4 0 8.2 3.5 8.2 8.2 0 10.3-15 20.3-15 20.3z"/></svg><span>27</span></span>':`<span class="cday">${d}</span>`;
 
-  w.appendChild(mk('div','blk',`<div style="margin-bottom:24px"><span class="tsc">Дорогие</span><span class="tcp">Родные и близкие</span></div><img src="hands.jpg" alt="" style="width:auto;max-width:255px;max-height:235px;height:auto;object-fit:contain;margin:-18px auto 22px;transform:translateX(-10px);display:block;mix-blend-mode:multiply;opacity:0.9;filter:brightness(1.06) contrast(115%);clip-path:inset(3px)">
+  w.appendChild(mk('div','blk',`<div style="margin-bottom:24px"><span class="tsc">Дорогие</span><span class="tcp">Родные и близкие</span></div><img src="couple.jpg" alt="" style="width:auto;max-width:255px;max-height:235px;height:auto;object-fit:contain;margin:-18px auto 22px;transform:translateX(-10px);display:block;mix-blend-mode:multiply;clip-path:inset(4px)">
 <p>В жизни каждого человека есть моменты, которые хочется прожить особенно трепетно. Мы решили разделить наше счастье на два важных шага:</p>
 <div class="dcard"><div><div class="dnum">27.01.2027</div><div class="dlbl">Роспись только вдвоём</div></div><div style="font-family:'Bad Script',cursive;font-size:28px;color:var(--sage)">&amp;</div><div><div class="dnum">27.02.2027</div><div class="dlbl">Праздник с близкими</div></div></div><p style="margin-bottom:14px"><strong>27 января 2027 года</strong> состоится наша официальная роспись — этот тихий и сокровенный момент мы хотим провести только вдвоём, разделив его друг с другом.</p><p>А ровно через месяц, <strong>27 февраля 2027 года</strong>, мы собираем всех самых близких, чтобы отпраздновать рождение нашей семьи за тёплым ужином и душевными разговорами!</p><div class="cal"><div style="font-family:'Bad Script',cursive;font-size:32px;color:var(--choco);margin-bottom:14px">Февраль 2027</div><div class="cgrid">${dh}</div><div style="margin-top:14px;font-family:'Bad Script',cursive;font-size:21px;color:var(--olive)">День нашего праздника с вами!</div></div>`));
 
@@ -308,6 +306,13 @@ document.documentElement.style.overflowY = 'auto'; document.body.style.overflowY
   uses.item(1).setAttribute('transform', `translate(${exactX(180)}, 180) scale(-1.05, 1.05) rotate(-18)`);
   uses.item(2).setAttribute('transform', `translate(${exactX(355)}, 355) rotate(-18) scale(1.05)`);
   uses.item(3).setAttribute('transform', `translate(${exactX(492)}, 492) scale(-1.05, 1.05) rotate(-20)`);
+})();
+(function(){
+  const img = document.querySelector('.blk img');
+  if (!img) return;
+  img.style.filter = 'none';
+  img.style.opacity = '1';
+  img.style.mixBlendMode = 'multiply';
 })();
 })();
 </script>
