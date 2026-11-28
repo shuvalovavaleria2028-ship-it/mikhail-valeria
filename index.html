@@ -142,8 +142,30 @@ html, body, #main { background: #FAF7F2 !important; color: #5C4033 !important; }
   .eemb { bottom: 14px !important; top: auto !important; font-size: 23px !important; }
 
   /* Шарм как на ПК: фразы целиком без обрезки и с отступами от краёв */
-    .tsc { font-size: 48px !important; color: rgba(99, 115, 90, 0.22) !important; max-width: none !important; overflow: visible !important; }
-  .tcp { font-size: 14px !important; letter-spacing: 3px !important; }
+   /* Фоновая надпись строго по центру и чуть приподнята над основным текстом */
+.tsc {
+  left: 50% !important;
+  right: auto !important;
+  width: max-content !important;
+  text-align: center !important;
+  transform: translate(-50%, -68%) !important;
+}
+.tcp {
+  text-align: center !important;
+  padding-left: 5px !important;
+}
+
+@media (max-width: 600px) {
+  .tsc {
+    font-size: 40px !important;
+    color: rgba(99, 115, 90, 0.2) !important;
+    transform: translate(-50%, -66%) !important;
+  }
+  .tcp {
+    font-size: 13.5px !important;
+    letter-spacing: 3px !important;
+    padding-left: 3px !important;
+  }
 }
 #env::before { display: none !important; }
 </style>
