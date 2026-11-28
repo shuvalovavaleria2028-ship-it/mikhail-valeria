@@ -115,6 +115,20 @@ body{background:var(--ivory);color:var(--text);font-family:'Montserrat',sans-ser
 .sday{width:46px;height:46px;border:1px solid rgba(99,115,90,.35);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:20px;color:#5C4033;background:rgba(255,255,255,.55)}
 .sday-heart{position:relative;width:62px;height:56px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:600;color:#63735A}
 .sday-heart svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* Адаптация под мобильные экраны (iPhone / Android) */
+@media (max-width: 600px) {
+  .silk-hero { height: 100dvh !important; min-height: 100dvh !important; padding: 28px 16px 24px !important; }
+  .silk-names { font-size: 62px !important; line-height: 1.04 !important; }
+  .silk-amp { font-size: 28px !important; margin: 2px 0 !important; }
+  .silk-date { margin-top: 14px !important; }
+  .silk-day { font-size: 24px !important; }
+  .ebox { width: 82vw !important; height: 206px !important; }
+  .eflap { height: 122px !important; }
+  .seal { top: 90px !important; width: 54px !important; height: 54px !important; }
+  .eemb { bottom: 14px !important; top: auto !important; font-size: 23px !important; }
+  .tsc { font-size: 40px !important; }
+  .tcp { font-size: 15px !important; letter-spacing: 3.5px !important; }
+}
 </style>
 </head>
 <body>
@@ -204,9 +218,9 @@ document.documentElement.style.overflowY = 'auto'; document.body.style.overflowY
   ms.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:50;overflow:hidden';
   for(let i = 0; i < 34; i++){
     const f = document.createElement('div');
-    f.textContent = i % 2 === 0 ? '❄' : '❅';
+    f.textContent = i % 2 === 0 ? '✦' : '•';
     const s = (Math.random() * 9 + 11).toFixed(0) + 'px';
-    f.style.cssText = `position:absolute;top:-20px;color:rgba(130,148,118,0.68);text-shadow:0 0 5px rgba(255,255,255,0.95);pointer-events:none;user-select:none;font-size:${s};left:${(Math.random()*100).toFixed(1)}%;animation:mfall ${(Math.random()*9+9).toFixed(1)}s linear ${(Math.random()*8).toFixed(1)}s infinite`;
+    f.style.cssText = `position:absolute;top:-20px;color:rgba(255,255,255,0.85);text-shadow:0 0 6px rgba(99,115,90,0.45);pointer-events:none;user-select:none;font-size:${s};left:${(Math.random()*100).toFixed(1)}%;animation:mfall ${(Math.random()*9+9).toFixed(1)}s linear ${(Math.random()*8).toFixed(1)}s infinite`;
     ms.appendChild(f);
   }
   document.body.appendChild(ms);
